@@ -1,0 +1,192 @@
+.reviews {
+    background-image: url('../src/images/BackIceCreamForMobile.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+
+    &__container {
+        max-width: 320px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
+        @include flex-column-center;
+        position: relative;
+        z-index: 2;
+    }
+
+    &__gallery {
+        width: 280px;
+        margin: 0 auto;
+        position: relative;
+        transform: translateY(-30px);
+        z-index: 3;
+        border-radius: $radius-img;
+        overflow: hidden;
+    }
+
+    &__gallery-img {
+        width: 280px;
+        height: 130px;
+        border-radius: $radius-img;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    &__slider {
+        @include flex-column-center;
+        width: 280px;
+        margin: 0 auto;
+        margin-top: 80px;
+    }
+
+    &__author-avatar {
+        @include circle-image(85px);
+        margin-bottom: 32px;
+        border: 3px solid $color-white;
+        transition: transform 0.3s ease;
+
+            &:hover {
+                transform: scale(1.05);
+            }
+    }
+
+    &__card {
+        width: 280px;
+        min-height: 256px;
+        border-radius: $radius-card;
+        background-color: $color-green;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 52px 24px 32px;
+        box-sizing: border-box;
+        margin-bottom: 32px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+        }
+    }
+
+    &__text {
+        @include montserrat(400, 12px, 255%, $color-white);
+        letter-spacing: 0;
+        text-align: center;
+        margin: 0;
+    }
+
+    &__author-name {
+        @include montserrat(500, 20px, 186%, $color-dark);
+        width: 189px;
+        letter-spacing: 0;
+        text-align: center;
+        margin: 16px 0 0;
+    }
+
+    &__dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 72px;
+        margin-top: 12px;
+    }
+
+    &__dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: $color-dot-inactive;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.25s ease;
+
+        &--active {
+            background-color: $color-dot-active;
+        }
+    }
+
+    @media (min-width: $bp-tablet) {
+        &__container {
+            max-width: 100%;
+            padding: 0 48px 80px;
+        }
+
+        &__gallery {
+            width: 100%;
+            transform: translateY(-40px);
+        }
+
+        &__gallery-img {
+            width: 100%;
+            height: 260px;
+        }
+
+        &__slider {
+            width: 100%;
+            margin-top: 60px;
+        }
+
+        &__author-avatar {
+            @include circle-image(100px);
+            margin-bottom: 40px;
+        }
+
+        &__card {
+            width: 100%;
+            min-height: 220px;
+            padding: 40px 60px;
+        }
+
+        &__text {
+            font-size: 14px;
+            line-height: 200%;
+        }
+
+        &__author-name {
+            font-size: 22px;
+            width: auto;
+        }
+    }
+
+    @media (min-width: $bp-desktop) {
+        &__container {
+            max-width: 1280px;
+            padding: 0 120px 100px;
+        }
+
+        &__gallery {
+            transform: translateY(-50px);
+        }
+
+        &__gallery-img {
+            height: 360px;
+        }
+
+        &__slider {
+            margin-top: 40px;
+        }
+
+        &__card {
+            padding: 48px 120px;
+        }
+
+        &__text {
+            font-size: 16px;
+        }
+
+        &__author-name {
+            font-size: 24px;
+        }
+    }
+}

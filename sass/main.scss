@@ -1,0 +1,15 @@
+@import "../sass/utils/variables";
+@import "../sass/utils/mixins";
+@import "../sass/components/how-made";
+@import "../sass/components/reviews";
+@import "../sass/components/header";
+@import "../sass/components/headerHero";
+@import "../sass/components/hero";
+@import "../sass/components/location";
+@import "../sass/components/footer";
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
